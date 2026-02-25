@@ -11,7 +11,7 @@ async function init(){
 
   try{
     const products = await fetchActiveProducts();
-    const latest = products.slice(0, 4);
+    const latest = products.slice(0, 7);
 
     if (!latest.length){
       grid.innerHTML = "";
