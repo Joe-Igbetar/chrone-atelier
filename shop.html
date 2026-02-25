@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shop • Chrone Atelier</title>
+
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/pages.css">
+
+  <script type="module" src="scripts/cart.js"></script>
+  <script type="module" src="scripts/shop-page.js"></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container">
+      <nav class="nav">
+        <a class="brand" href="index.html"><span>Chrone Atelier</span></a>
+
+        <div class="navlinks">
+          <a href="index.html">Home</a>
+          <a href="shop.html">Shop</a>
+          <a href="contact.html">Contact</a>
+          <a href="account.html">Account</a>
+        </div>
+
+        <div class="navicons">
+          <button class="btn btn-ghost" id="openCart" data-cart-open type="button">
+            Cart <span class="cart-badge" id="cartBadge">0</span>
+          </button>
+          <button class="burger" id="burger" type="button" aria-label="Open menu">☰</button>
+        </div>
+      </nav>
+
+      <div class="drawer" id="drawer">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html">Contact</a>
+        <a href="account.html">Account</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow">Catalog</p>
+        <h1 class="shop-title">Shop Watches</h1>
+        <p class="muted shop-sub">Browse premium pieces. Filter fast. Keep it clean.</p>
+
+        <div class="shop-controls">
+          <div class="control">
+            <label class="control-label" for="searchInput">Search</label>
+            <input id="searchInput" class="input" type="search" placeholder="Search by name or brand…" />
+          </div>
+
+          <div class="control">
+            <label class="control-label" for="sortSelect">Sort</label>
+            <select id="sortSelect" class="select">
+              <option value="featured">Featured</option>
+              <option value="name-asc">Name (A → Z)</option>
+              <option value="name-desc">Name (Z → A)</option>
+              <option value="price-asc">Price (Low → High)</option>
+              <option value="price-desc">Price (High → Low)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="section-head" style="margin-top:16px;">
+          <div>
+            <p class="eyebrow">Filter</p>
+            <h2 class="section-title">Brands</h2>
+          </div>
+          <div class="section-actions" id="chipRow"></div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+        <p class="muted" id="resultCount" style="margin-top:14px;"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart drawer (optional; remove if you haven't integrated it) -->
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-panel">
+      <div class="cart-head">
+        <h3 class="cart-title">Your cart</h3>
+        <button class="cart-close" id="closeCart" type="button" aria-label="Close cart">✕</button>
+      </div>
+
+      <div class="cart-items" id="cartItems"></div>
+
+      <div class="cart-foot">
+        <div class="cart-row">
+          <span class="muted">Subtotal</span>
+          <span id="cartSubtotal">₦ 0</span>
+        </div>
+        <button class="btn btn-primary cart-checkout" type="button">Checkout</button>
+        <p class="muted small">Cart uses localStorage for now.</p>
+      </div>
+    </div>
+    <button class="cart-backdrop" id="cartBackdrop" aria-label="Close cart"></button>
+  </aside>
+<script type="module" src="scripts/app.js"></script>
+</body>
+</html>

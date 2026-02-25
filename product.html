@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product • Chrone Atelier</title>
+
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/pages.css">
+
+  <script type="module" src="scripts/cart.js"></script>
+  <script type="module" src="scripts/product-page.js"></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container">
+      <nav class="nav">
+        <a class="brand" href="index.html"><span>Chrone Atelier</span></a>
+
+        <div class="navlinks">
+          <a href="index.html">Home</a>
+          <a href="shop.html">Shop</a>
+          <a href="contact.html">Contact</a>
+          <a href="account.html">Account</a>
+        </div>
+
+        <div class="navicons">
+          <button class="btn btn-ghost" id="openCart" data-cart-open type="button">
+            Cart <span class="cart-badge" id="cartBadge">0</span>
+          </button>
+          <button class="burger" id="burger" type="button" aria-label="Open menu">☰</button>
+        </div>
+      </nav>
+
+      <div class="drawer" id="drawer">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html">Contact</a>
+        <a href="account.html">Account</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <a class="crumb muted" href="shop.html">← Back to shop</a>
+
+        <div class="product-layout">
+
+          <!-- GALLERY -->
+          <div class="gallery">
+            <div class="gallery-main">
+              <img id="mainImg" src="" alt="Product image" style="opacity:0">
+            </div>
+
+            <div class="gallery-thumbs" id="thumbs"></div>
+          </div>
+
+          <!-- DETAILS -->
+          <div class="pdetail">
+            <p class="eyebrow" id="pBrand">Brand</p>
+            <h1 class="pdetail-title" id="pName">Name</h1>
+            <p class="pdetail-sub muted" id="pMeta">Details</p>
+
+            <div class="pdetail-price">
+              <span class="price" id="pPrice">₦ -</span>
+              <span class="muted small" id="pStock"></span>
+            </div>
+
+            <div class="pdetail-actions">
+              <button class="btn btn-primary" id="addToCartBtn" type="button" disabled>
+                Add to cart
+              </button>
+              <button class="btn btn-ghost" id="openCart2" type="button">View cart</button>
+            </div>
+
+            <div class="pdetail-panel">
+              <h3 class="panel-title">Overview</h3>
+              <p class="muted" id="pDesc"></p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">recommended</div>
+            <h2 class="section-title">You may also like</h2>
+          </div>
+          <div class="section-actions">
+            <a class="btn btn-ghost" href="shop.html">View all</a>
+          </div>
+        </div>
+
+        <div class="product-grid" id="relatedGrid"></div>
+        <p class="muted small" id="relatedMsg"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart drawer (optional; remove if you haven't integrated it yet) -->
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-panel">
+      <div class="cart-head">
+        <h3 class="cart-title">Your cart</h3>
+        <button class="cart-close" id="closeCart" type="button" aria-label="Close cart">✕</button>
+      </div>
+
+      <div class="cart-items" id="cartItems"></div>
+
+      <div class="cart-foot">
+        <div class="cart-row">
+          <span class="muted">Subtotal</span>
+          <span id="cartSubtotal">₦ 0</span>
+        </div>
+        <button class="btn btn-primary cart-checkout" type="button">Checkout</button>
+        <p class="muted small">Cart uses localStorage for now.</p>
+      </div>
+    </div>
+    <button class="cart-backdrop" id="cartBackdrop" aria-label="Close cart"></button>
+  </aside>
+<script type="module" src="scripts/app.js"></script>
+</body>
+</html>

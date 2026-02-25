@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Products • Chrone Atelier</title>
+
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/pages.css">
+
+  <script type="module" src="../scripts/admin-products.js"></script>
+</head>
+<body>
+
+<main class="section">
+  <div class="container">
+
+    <p class="eyebrow">Admin</p>
+    <h1 class="shop-title">Manage Products</h1>
+
+    <!-- Add Product -->
+    <div class="auth-card" style="margin-top:20px;">
+      <h3 class="panel-title" id="formTitle">Add Product</h3>
+
+      <div class="form-grid">
+        <input class="input" id="name" placeholder="Product Name">
+        <input class="input" id="brand" placeholder="Brand">
+        <input class="input" id="price" type="number" placeholder="Price (NGN)">
+        <input class="input" id="stock" type="number" placeholder="Stock">
+        <textarea class="textarea span-2" id="description" rows="3" placeholder="Description"></textarea>
+        <div class="span-2">
+            <label class="control-label" for="imageFile">Product image</label>
+            <input class="input" id="imageFile" type="file" accept="image/*">
+            <p class="muted small">PNG/JPG/WebP recommended.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:15px; display:flex; gap:12px; flex-wrap:wrap;">
+        <button class="btn btn-primary" id="addBtn" type="button">Add Product</button>
+        <button class="btn btn-primary" id="updateBtn" type="button" style="display:none;">Update Product</button>
+        <button class="btn btn-ghost" id="cancelEditBtn" type="button" style="display:none;">Cancel</button>
+
+        <p class="muted small" id="msg" style="margin:0;"></p>
+      </div>
+    </div>
+
+    <!-- Product List -->
+    <div style="margin-top:30px;">
+      <h3 class="panel-title">Existing Products</h3>
+      <div id="productList"></div>
+    </div>
+
+  </div>
+</main>
+<script src="scripts/app.js"></script>
+</body>
+</html>

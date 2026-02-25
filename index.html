@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chrone Atelier • Luxury Watches</title>
+
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/pages.css">
+
+  <script type="module" src="scripts/cart.js"></script>
+  <script type="module" src="scripts/home-products.js"></script>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="header header-wide">
+    <div class="container nav-inner">
+      <nav class="nav">
+        <a class="brand" href="index.html"><span>Chrone Atelier</span></a>
+
+        <div class="navlinks">
+          <a href="index.html">Home</a>
+          <a href="shop.html">Shop</a>
+          <a href="contact.html">Contact</a>
+          <a href="account.html">Account</a>
+        </div>
+
+        <div class="navicons">
+          <button class="btn btn-ghost" id="openCart" data-cart-open type="button">
+            Cart <span class="cart-badge" id="cartBadge">0</span>
+          </button>
+          <button class="burger" id="burger" aria-label="Open menu">☰</button>
+        </div>
+      </nav>
+
+      <div class="drawer" id="drawer">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html">Contact</a>
+        <a href="account.html">Account</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO (Avi-inspired: bold, clean, high-contrast) -->
+    <section class="hero hero-wide">
+      <div class="hero-inner hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Luxury watch boutique</p>
+          <h1 class="hero-title">Sourced. Verified. Delivered.</h1>
+          <p class="hero-sub muted">
+            Discover premium timepieces with confidence—clean listings, verified condition, and a seamless experience.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="shop.html">Shop watches</a>
+            <a class="btn btn-ghost" href="#latest">Latest arrivals</a>
+          </div>
+
+          <div class="hero-badges">
+            <div class="badge">
+              <span class="badge-title">Authentication</span>
+              <span class="muted small">Documentation & verification</span>
+            </div>
+            <div class="badge">
+              <span class="badge-title">Delivery</span>
+              <span class="muted small">Nationwide options</span>
+            </div>
+            <div class="badge">
+              <span class="badge-title">Support</span>
+              <span class="muted small">WhatsApp & email</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <!-- Use your own image here -->
+          <img id="heroMediaImg" src="assets/img/hero-1.jpg" alt="Luxury watch hero">
+          <div class="hero-media-overlay">
+            <div class="muted small">Curated luxury selection</div>
+            <div class="hero-media-line">New drops weekly</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LATEST ARRIVALS -->
+    <section class="section" id="latest">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">New in</p>
+            <h2 class="section-title">Latest Arrivals</h2>
+          </div>
+          <div class="section-actions">
+            <a class="btn btn-ghost" href="shop.html">View all</a>
+          </div>
+        </div>
+
+        <div class="latest-carousel" id="latestCarousel">
+          <button class="carousel-btn prev" id="latestPrev" type="button" aria-label="Previous">‹</button>
+
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="homeProductGrid"></div>
+          </div>
+
+          <button class="carousel-btn next" id="latestNext" type="button" aria-label="Next">›</button>
+        </div>
+
+        <p class="muted small" id="homeProductMsg" style="margin-top:14px;"></p>
+      </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <section class="section reviews reviews-wide">
+      <div class="reviews-inner">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">customer feedback</div>
+            <h2 class="section-title">Reviews from verified buyers</h2>
+          </div>
+          <div class="section-actions">
+            <span class="muted small">Updated weekly</span>
+          </div>
+        </div>
+
+        <div class="reviews-marquee" aria-label="Customer reviews">
+          <div class="reviews-track" id="reviewsTrack">
+            <!-- JS will inject cards -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-card">
+          <div>
+            <p class="eyebrow">Need help choosing?</p>
+            <h2 class="section-title">Talk to a specialist</h2>
+            <p class="muted">Tell us what you want (brand, budget, condition). We’ll respond with options.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="contact.html">Contact</a>
+            <a class="btn btn-ghost" href="shop.html">Browse more</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer footer-wide">
+    <div class="footer-inner footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">HYBRID</div>
+        <p class="muted small">
+          Curated luxury timepieces. Verified inventory. Secure checkout.
+        </p>
+        <div class="footer-socials">
+          <a class="muted small" href="#" aria-label="Instagram">Instagram</a>
+          <a class="muted small" href="#" aria-label="X">X</a>
+          <a class="muted small" href="#" aria-label="WhatsApp">WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-title">Shop</div>
+        <a href="shop.html">All Watches</a>
+        <a href="shop.html#latest">Latest Arrivals</a>
+        <a href="shop.html#brands">Brands</a>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-title">Company</div>
+        <a href="account.html">My Account</a>
+        <a href="login.html">Login</a>
+        <a href="signup.html">Create Account</a>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-title">Support</div>
+        <a href="contact.html">Contact</a>
+        <a href="#" class="muted">Shipping & Returns</a>
+        <a href="#" class="muted">Authentication</a>
+      </div>
+
+      <div class="footer-col footer-newsletter">
+        <div class="footer-title">Newsletter</div>
+        <p class="muted small">Weekly drops + insider pricing alerts.</p>
+        <form class="newsletter" onsubmit="return false;">
+          <input class="input" type="email" placeholder="Email address" aria-label="Email address">
+          <button class="btn btn-primary" type="button">Join</button>
+        </form>
+        <p class="muted small">No spam. Unsubscribe anytime.</p>
+      </div>
+    </div>
+
+    <div class="footer-inner footer-bottom">
+      <span class="muted small">© <span id="year"></span> HYBRID. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a class="muted small" href="#">Privacy</a>
+        <a class="muted small" href="#">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+<script type="module" src="scripts/home.js"></script>
+
+  <!-- Cart drawer (optional; remove if not using) -->
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-panel">
+      <div class="cart-head">
+        <h3 class="cart-title">Your cart</h3>
+        <button class="cart-close" id="closeCart" type="button" aria-label="Close cart">✕</button>
+      </div>
+
+      <div class="cart-items" id="cartItems"></div>
+
+      <div class="cart-foot">
+        <div class="cart-row">
+          <span class="muted">Subtotal</span>
+          <span id="cartSubtotal">₦ 0</span>
+        </div>
+        <button class="btn btn-primary cart-checkout" type="button">Checkout</button>
+        <p class="muted small">Cart uses localStorage for now.</p>
+      </div>
+    </div>
+    <button class="cart-backdrop" id="cartBackdrop" aria-label="Close cart"></button>
+  </aside>
+<script type="module" src="scripts/latest-carousel.js"></script>
+<script type="module" src="scripts/app.js"></script>
+</body>
+</html>
