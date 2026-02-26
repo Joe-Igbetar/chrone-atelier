@@ -13,6 +13,7 @@
   justify-content: space-between;
   gap: 14px;
   padding: 14px 0;
+  outline: none;
 }
 .brand{
   display:flex;
@@ -98,7 +99,6 @@
   border: 1px solid var(--line);
   background: rgba(255,255,255,.02);
   color: var(--text);
-  outline: none;
 }
 .input:focus, .select:focus{
   border-color: rgba(255,255,255,.22);
@@ -138,6 +138,25 @@
 .chip.is-active{
   background: rgba(255,255,255,.92);
   color: rgba(0,0,0,.92);
+}
+
+/* Dark themed select */
+.select{
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* Dropdown options (Chrome/Edge support this) */
+.select option{
+  background: #0f1115;
+  color: #ffffff;
+}
+
+.select:focus{
+  outline: none;
+  border-color: rgba(255,255,255,.35);
 }
 
 /* PRODUCT GRID + CARD */

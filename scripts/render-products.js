@@ -57,9 +57,9 @@ export function renderProductCard(p){
             data-id="${id}"
             data-name="${name}"
             data-price="${price}"
-            type="button"
-            ${isOut ? "disabled" : ""}>
-            ${isOut ? "Unavailable" : "Add to cart"}
+            data-image="${imgUrl}"
+            type="button">
+            Add to cart
           </button>
           <a class="btn btn-primary" href="product.html?id=${id}">View</a>
         </div>

@@ -8,6 +8,10 @@
   margin: 0 auto;
 }
 
+.brand span {
+  outline: none;
+}
+
 /* HOME HERO */
 .hero{ padding: 48px 0 26px; }
 .hero-grid{
