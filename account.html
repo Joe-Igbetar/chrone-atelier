@@ -2,31 +2,197 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Account • Chrone Atelier</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Account • Chrone Atelier</title>
+
   <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
   <link rel="stylesheet" href="styles/pages.css">
-  <script type="module" src="scripts/account.js"></script>
-  <script type="module" src="scripts/orders.js"></script>
+  <link rel="stylesheet" href="styles/contact.css">
 </head>
+
 <body>
-  <main class="section">
-    <div class="container auth-card">
-      <p class="eyebrow">Account</p>
-      <h1 class="shop-title">Your account</h1>
-      <p class="muted" id="userEmail"></p>
-      <div class="auth-card" style="margin-top:16px;">
-        <h3 class="panel-title">My Orders</h3>
-        <div id="ordersList"></div>
-        <p class="muted small" id="ordersMsg"></p>
+
+  <!-- ================= HEADER (Same as index.html) ================= -->
+  <header class="header header-wide">
+    <div class="container nav-inner">
+      <nav class="nav">
+        <a class="brand" href="index.html">
+          <span>Chrone Atelier</span>
+        </a>
+
+        <div class="navlinks">
+          <a href="index.html">Home</a>
+          <a href="shop.html">Shop</a>
+          <a href="contact.html">Contact</a>
+          <a href="account.html" class="active">Account</a>
+        </div>
+
+        <div class="navicons">
+          <button class="btn btn-ghost" id="openCart" data-cart-open type="button">
+            Cart <span class="cart-badge" id="cartBadge">0</span>
+          </button>
+
+          <button class="burger" id="burger" aria-label="Open menu">☰</button>
+        </div>
+
+        <button class="btn btn-ghost" id="themeToggle" type="button" aria-label="Toggle theme">
+          ☀
+        </button>
+      </nav>
+
+      <div class="drawer" id="drawer">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html">Contact</a>
+        <a href="account.html">Account</a>
       </div>
-      <div style="margin-top:14px;">
-        <a class="btn btn-ghost" href="shop.html">Go to shop</a>
-        <button class="btn btn-primary" id="logoutBtn" type="button">Logout</button>
-      </div>
-      <p class="muted small" id="msg"></p>
     </div>
+  </header>
+
+
+  <!-- ================= MAIN ================= -->
+  <main>
+    <section class="section">
+      <div class="container" style="max-width: 900px;">
+
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Account</p>
+            <h1 class="section-title">My Profile</h1>
+            <p class="muted">Your saved information from signup.</p>
+          </div>
+
+          <button class="btn btn-ghost" id="logoutBtn" type="button">
+            Logout
+          </button>
+        </div>
+
+        <div class="cta-card" style="margin-top: 14px;">
+          <p id="accountMsg" class="muted small"></p>
+
+          <div style="display:grid; gap:18px; margin-top:14px;">
+
+            <div>
+              <p class="muted small">Full Name</p>
+              <p id="p_full_name" class="profile-value">—</p>
+            </div>
+
+            <div>
+              <p class="muted small">Email</p>
+              <p id="p_email" class="profile-value">—</p>
+            </div>
+
+            <div>
+              <p class="muted small">Phone</p>
+              <p id="p_phone" class="profile-value">—</p>
+            </div>
+
+            <div>
+              <p class="muted small">Address</p>
+              <p id="p_address" class="profile-value">—</p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section class="section">
+      <div class="container" style="max-width: 900px;">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Orders</p>
+            <h2 class="section-title">Order History</h2>
+            <p class="muted">Pending, fulfilled and deleted orders.</p>
+          </div>
+        </div>
+
+        <div class="cta-card" style="margin-top:14px;">
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-ghost active" type="button" data-tab="pending">Pending</button>
+            <button class="btn btn-ghost" type="button" data-tab="fulfilled">Fulfilled</button>
+            <button class="btn btn-ghost" type="button" data-tab="deleted">Deleted</button>
+          </div>
+
+          <p id="ordersMsg" class="muted small" style="margin-top:10px;"></p>
+
+          <div id="ordersList" style="display:grid; gap:12px; margin-top:12px;"></div>
+        </div>
+      </div>
+    </section>
   </main>
-<script src="scripts/app.js"></script>
+
+
+  <!-- ================= FOOTER (Same as index.html) ================= -->
+  <footer class="footer footer-wide">
+    <div class="footer-inner footer-grid">
+
+      <div class="footer-col">
+        <div class="footer-brand">Chrone Atelier</div>
+        <p class="muted small">
+          Curated luxury timepieces. Verified inventory. Secure checkout.
+        </p>
+
+        <div class="footer-socials">
+          <a class="muted small" href="#">Instagram</a>
+          <a class="muted small" href="#">X</a>
+          <a class="muted small" href="#">WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-title">Shop</div>
+        <a href="shop.html">All Watches</a>
+        <a href="shop.html#latest">Latest Arrivals</a>
+        <a href="shop.html#brands">Brands</a>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-title">Company</div>
+        <a href="account.html">My Account</a>
+        <a href="login.html">Login</a>
+        <a href="signup.html">Create Account</a>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-title">Support</div>
+        <a href="contact.html">Contact</a>
+        <a href="#" class="muted">Shipping & Returns</a>
+        <a href="#" class="muted">Authentication</a>
+      </div>
+
+      <div class="footer-col footer-newsletter">
+        <div class="footer-title">Newsletter</div>
+        <p class="muted small">Weekly drops + insider pricing alerts.</p>
+
+        <form class="newsletter" onsubmit="return false;">
+          <input class="input" type="email" placeholder="Email address" aria-label="Email address">
+          <button class="btn btn-primary" type="button">Join</button>
+        </form>
+
+        <p class="muted small">No spam. Unsubscribe anytime.</p>
+      </div>
+    </div>
+
+    <div class="footer-inner footer-bottom">
+      <span class="muted small">
+        © <span id="year"></span> Chrone Atelier. All rights reserved.
+      </span>
+
+      <div class="footer-bottom-links">
+        <a class="muted small" href="#">Privacy</a>
+        <a class="muted small" href="#">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ================= SCRIPTS ================= -->
+  <script type="module" src="scripts/app.js"></script>
+  <script type="module" src="scripts/theme.js"></script>
+  <script type="module" src="scripts/cart.js"></script>
+  <script type="module" src="scripts/account.js"></script>
+
 </body>
 </html>

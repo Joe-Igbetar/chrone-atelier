@@ -17,5 +17,31 @@ form.addEventListener("submit", async (e) => {
     return;
   }
 
-  window.location.href = "account.html";
+  // Get logged-in user
+  const { data: userData } = await supabase.auth.getUser();
+  const user = userData?.user;
+
+  if (!user) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  // Fetch role from profiles
+  const { data: profile, error: profileError } = await supabase
+    .from("profiles")
+    .select("role")
+    .eq("id", user.id)
+    .single();
+
+  if (profileError) {
+    msg.textContent = profileError.message;
+    return;
+  }
+
+  // Redirect based on role
+  if (profile?.role === "admin") {
+    window.location.href = "admin/products.html";
+  } else {
+    window.location.href = "account.html";
+  }
 });

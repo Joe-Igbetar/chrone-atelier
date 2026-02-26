@@ -5,53 +5,99 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Products • Chrone Atelier</title>
 
+  <!-- Same CSS stack style as your main pages -->
   <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/components.css">
   <link rel="stylesheet" href="../styles/pages.css">
+  <link rel="stylesheet" href="../styles/contact.css">
 
-  <script type="module" src="../scripts/admin-products.js"></script>
+  <script type="module" src="./products.js"></script>
 </head>
+
 <body>
+  <!-- ================= HEADER (same structure as index/account) ================= -->
+  <header class="header header-wide">
+    <div class="container nav-inner">
+      <nav class="nav">
+        <!-- Logo only -->
+        <a class="brand" href="./products.html" aria-label="Admin Home">
+          <span>Chrone Atelier</span>
+        </a>
 
-<main class="section">
-  <div class="container">
+        <!-- Admin indicator text -->
+        <div class="navlinks">
+          <span class="muted small" style="letter-spacing:.14em; text-transform:uppercase;">
+            Admin Panel
+          </span>
+        </div>
 
-    <p class="eyebrow">Admin</p>
-    <h1 class="shop-title">Manage Products</h1>
+        <!-- Theme + Logout only -->
+        <div class="navicons">
+          <button class="btn btn-ghost" id="themeToggle" type="button" aria-label="Toggle theme">
+            ☀
+          </button>
 
-    <!-- Add Product -->
-    <div class="auth-card" style="margin-top:20px;">
-      <h3 class="panel-title" id="formTitle">Add Product</h3>
+          <button class="btn btn-ghost" id="logoutBtn" type="button" aria-label="Logout admin">
+            Logout
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
 
-      <div class="form-grid">
-        <input class="input" id="name" placeholder="Product Name">
-        <input class="input" id="brand" placeholder="Brand">
-        <input class="input" id="price" type="number" placeholder="Price (NGN)">
-        <input class="input" id="stock" type="number" placeholder="Stock">
-        <textarea class="textarea span-2" id="description" rows="3" placeholder="Description"></textarea>
-        <div class="span-2">
+  <!-- ================= MAIN ================= -->
+  <main class="section">
+    <div class="container">
+      <p class="eyebrow">Admin</p>
+      <h1 class="shop-title">Manage Products</h1>
+
+      <!-- Add / Edit Product -->
+      <div class="auth-card" style="margin-top:20px;">
+        <h3 class="panel-title" id="formTitle">Add Product</h3>
+
+        <div class="form-grid">
+          <input class="input" id="name" placeholder="Product Name">
+          <input class="input" id="brand" placeholder="Brand">
+          <input class="input" id="price" type="number" placeholder="Price (NGN)">
+          <input class="input" id="stock" type="number" placeholder="Stock">
+          <textarea class="textarea span-2" id="description" rows="3" placeholder="Description"></textarea>
+
+          <div class="span-2">
             <label class="control-label" for="imageFile">Product image</label>
-            <input class="input" id="imageFile" type="file" accept="image/*">
+            <input class="input" id="imageFile" type="file" accept="image/*" multiple>
             <p class="muted small">PNG/JPG/WebP recommended.</p>
+          </div>
+        </div>
+
+        <div class="span-2" style="margin-top:12px;">
+          <label class="check">
+            <input type="checkbox" id="setPrimaryOnUpload" checked>
+            <span>Set uploaded image as primary</span>
+          </label>
+        </div>
+
+        <div class="span-2" style="margin-top:12px;">
+          <p class="muted small" style="margin:0 0 8px 0;">Images</p>
+          <div id="imageList" style="display:grid; gap:10px;"></div>
+        </div>
+
+        <div style="margin-top:15px; display:flex; gap:12px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="addBtn" type="button">Add Product</button>
+          <button class="btn btn-primary" id="updateBtn" type="button" style="display:none;">Update Product</button>
+          <button class="btn btn-ghost" id="cancelEditBtn" type="button" style="display:none;">Cancel</button>
+
+          <p class="muted small" id="msg" style="margin:0;"></p>
         </div>
       </div>
 
-      <div style="margin-top:15px; display:flex; gap:12px; flex-wrap:wrap;">
-        <button class="btn btn-primary" id="addBtn" type="button">Add Product</button>
-        <button class="btn btn-primary" id="updateBtn" type="button" style="display:none;">Update Product</button>
-        <button class="btn btn-ghost" id="cancelEditBtn" type="button" style="display:none;">Cancel</button>
-
-        <p class="muted small" id="msg" style="margin:0;"></p>
+      <!-- Product List -->
+      <div style="margin-top:30px;">
+        <h3 class="panel-title">Existing Products</h3>
+        <p class="muted small" id="listMsg" style="margin-top:8px;"></p>
+        <div id="productList" style="margin-top:10px; display:grid; gap:12px;"></div>
       </div>
     </div>
-
-    <!-- Product List -->
-    <div style="margin-top:30px;">
-      <h3 class="panel-title">Existing Products</h3>
-      <div id="productList"></div>
-    </div>
-
-  </div>
-</main>
-<script src="scripts/app.js"></script>
+  </main>
+  <script type="module" src="../scripts/theme.js"></script>
 </body>
 </html>

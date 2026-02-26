@@ -34,7 +34,7 @@ export function renderProductCard(p){
   const isOut = (!isActive) || (stock <= 0);
 
   const imgUrl = escapeHtml(
-    (p.product_images?.[0]?.url) || "assets/img/hero-watch.webp"
+    (p.product_images?.[0]?.image_url) || "assets/img/hero-watch.webp"
   );
 
   return `

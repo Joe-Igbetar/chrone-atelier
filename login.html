@@ -2,31 +2,149 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Login • Chrone Atelier</title>
+
   <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
   <link rel="stylesheet" href="styles/pages.css">
-  <script type="module" src="scripts/login.js"></script>
+  <link rel="stylesheet" href="styles/contact.css">
 </head>
+
 <body>
-  <main class="section">
-    <div class="container auth-card">
-      <p class="eyebrow">Account</p>
-      <h1 class="shop-title">Log in</h1>
 
-      <form id="loginForm" class="auth-form">
-        <label class="control-label">Email</label>
-        <input class="input" id="email" type="email" required>
+  <!-- Header (replicated from index.html) -->
+  <header class="header header-wide">
+    <div class="container nav-inner">
+      <nav class="nav">
+        <a class="brand" href="index.html"><span>Chrone Atelier</span></a>
 
-        <label class="control-label">Password</label>
-        <input class="input" id="password" type="password" required>
+        <div class="navlinks">
+          <a href="index.html">Home</a>
+          <a href="shop.html">Shop</a>
+          <a href="contact.html">Contact</a>
+          <a href="account.html">Account</a>
+        </div>
 
-        <button class="btn btn-primary" type="submit">Log in</button>
-        <p class="muted small" id="msg"></p>
+        <div class="navicons">
+          <button class="btn btn-ghost" id="openCart" data-cart-open type="button">
+            Cart <span class="cart-badge" id="cartBadge">0</span>
+          </button>
+          <button class="burger" id="burger" aria-label="Open menu">☰</button>
+        </div>
 
-        <p class="muted small">No account? <a class="link" href="signup.html">Sign up</a></p>
-      </form>
+        <button class="btn btn-ghost" id="themeToggle" type="button" aria-label="Toggle theme">
+          ☀
+        </button>
+      </nav>
+
+      <div class="drawer" id="drawer">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html">Contact</a>
+        <a href="account.html">Account</a>
+      </div>
     </div>
+  </header>
+
+  <main>
+    <!-- Login section (styled to match your system) -->
+    <section class="section">
+      <div class="container" style="max-width:520px;">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Account</p>
+            <h1 class="section-title">Login</h1>
+            <p class="muted">Welcome back. Enter your details to continue.</p>
+          </div>
+        </div>
+
+        <div class="cta-card" style="margin-top:14px;">
+          <form id="loginForm" class="form" autocomplete="on">
+            <label class="muted small" for="email">Email</label>
+            <input class="input" id="email" type="email" autocomplete="email" placeholder="name@domain.com" required>
+
+            <label class="muted small" for="password" style="margin-top:12px;">Password</label>
+            <input class="input" id="password" type="password" autocomplete="current-password" placeholder="••••••••••" required>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:12px;">
+              <a class="muted small" href="signup.html">Create account</a>
+              <a class="muted small" href="forgot-password.html">Forgot password?</a>
+            </div>
+
+            <button class="btn btn-primary" type="submit" style="width:100%; margin-top:14px;">
+              Login
+            </button>
+
+            <p id="msg" class="muted small" style="margin-top:12px;"></p>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- Footer (replicated from index.html) -->
+  <footer class="footer footer-wide">
+    <div class="footer-inner footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">Chrone Atelier</div>
+        <p class="muted small">
+          Curated luxury timepieces. Verified inventory. Secure checkout.
+        </p>
+        <div class="footer-socials">
+          <a class="muted small" href="#" aria-label="Instagram">Instagram</a>
+          <a class="muted small" href="#" aria-label="X">X</a>
+          <a class="muted small" href="#" aria-label="WhatsApp">WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-title">Shop</div>
+        <a href="shop.html">All Watches</a>
+        <a href="shop.html#latest">Latest Arrivals</a>
+        <a href="shop.html#brands">Brands</a>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-title">Company</div>
+        <a href="account.html">My Account</a>
+        <a href="login.html">Login</a>
+        <a href="signup.html">Create Account</a>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-title">Support</div>
+        <a href="contact.html">Contact</a>
+        <a href="#" class="muted">Shipping & Returns</a>
+        <a href="#" class="muted">Authentication</a>
+      </div>
+
+      <div class="footer-col footer-newsletter">
+        <div class="footer-title">Newsletter</div>
+        <p class="muted small">Weekly drops + insider pricing alerts.</p>
+        <form class="newsletter" onsubmit="return false;">
+          <input class="input" type="email" placeholder="Email address" aria-label="Email address">
+          <button class="btn btn-primary" type="button">Join</button>
+        </form>
+        <p class="muted small">No spam. Unsubscribe anytime.</p>
+      </div>
+    </div>
+
+    <div class="footer-inner footer-bottom">
+      <span class="muted small">© <span id="year"></span> Chrone Atelier. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a class="muted small" href="#">Privacy</a>
+        <a class="muted small" href="#">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Optional: keep the same global scripts you use site-wide -->
+  <script type="module" src="scripts/app.js"></script>
+  <script type="module" src="scripts/theme.js"></script>
+  <script type="module" src="scripts/cart.js"></script>
+
+  <!-- Login page logic -->
+  <script type="module" src="scripts/login.js"></script>
 </body>
 </html>

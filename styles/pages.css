@@ -487,6 +487,18 @@
   cursor: not-allowed;
 }
 
+.form-row{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field{ margin-top: 12px; }
+
+@media (max-width: 860px){
+  .form-row{ grid-template-columns: 1fr; }
+}
+
 /* On desktop, make slides wider + image taller */
 @media (min-width: 1101px){
   #latest #homeProductGrid .p-card{

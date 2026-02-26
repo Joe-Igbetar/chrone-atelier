@@ -4,29 +4,215 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sign Up • Chrone Atelier</title>
+
   <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
   <link rel="stylesheet" href="styles/pages.css">
-  <script type="module" src="scripts/signup.js"></script>
 </head>
+
 <body>
+
+  <!-- ===== HEADER (same as index.html) ===== -->
+  <header class="header header-wide">
+    <div class="container nav-inner">
+      <nav class="nav">
+        <a class="brand" href="index.html"><span>Chrone Atelier</span></a>
+
+        <div class="navlinks">
+          <a href="index.html">Home</a>
+          <a href="shop.html">Shop</a>
+          <a href="contact.html">Contact</a>
+          <a href="account.html">Account</a>
+        </div>
+
+        <div class="navicons">
+          <button class="btn btn-ghost" id="openCart" data-cart-open type="button">
+            Cart <span class="cart-badge" id="cartBadge">0</span>
+          </button>
+
+          <button class="btn btn-ghost" id="themeToggle" type="button">☀</button>
+
+          <button class="burger" id="burger" type="button">☰</button>
+        </div>
+      </nav>
+
+      <div class="drawer" id="drawer">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html">Contact</a>
+        <a href="account.html">Account</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN ===== -->
   <main class="section">
-    <div class="container auth-card">
-      <p class="eyebrow">Account</p>
-      <h1 class="shop-title">Create an account</h1>
+    <div class="container">
+      <div class="auth-card">
+        <p class="eyebrow">Account</p>
+        <h1 class="shop-title">Create an account</h1>
 
-      <form id="signupForm" class="auth-form">
-        <label class="control-label">Email</label>
-        <input class="input" id="email" type="email" required placeholder="name@email.com">
+        <form id="signupForm" class="auth-form" novalidate>
 
-        <label class="control-label">Password</label>
-        <input class="input" id="password" type="password" required placeholder="••••••••">
+          <div class="form-row">
+            <div class="field">
+              <label class="control-label" for="firstName">First name</label>
+              <input class="input" id="firstName" name="firstName" type="text" required>
+            </div>
 
-        <button class="btn btn-primary" type="submit">Sign up</button>
-        <p class="muted small" id="msg"></p>
+            <div class="field">
+              <label class="control-label" for="lastName">Last name</label>
+              <input class="input" id="lastName" name="lastName" type="text" required>
+            </div>
+          </div>
 
-        <p class="muted small">Already have an account? <a class="link" href="login.html">Log in</a></p>
-      </form>
+          <div class="form-row">
+            <div class="field">
+              <label class="control-label" for="phone">Phone number</label>
+              <input class="input" id="phone" name="phone" type="tel" placeholder="+2348012345678" required>
+            </div>
+
+            <div class="field">
+              <label class="control-label" for="email">Email</label>
+              <input class="input" id="email" name="email" type="email" placeholder="name@email.com" required>
+              <p class="muted2 small" id="emailHelp"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="control-label" for="street">Street address</label>
+            <input class="input" id="street" name="street" type="text" required>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label class="control-label" for="city">City</label>
+              <input class="input" id="city" name="city" type="text" required>
+            </div>
+
+            <div class="field">
+              <label class="control-label" for="state">State</label>
+              <input class="input" id="state" name="state" type="text" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label class="control-label" for="zip">Zip / Postal code</label>
+              <input class="input" id="zip" name="zip" type="text" required>
+            </div>
+            <div class="field"></div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label class="control-label" for="password">Password</label>
+              <input class="input" id="password" name="password" type="password" required>
+              <p class="muted2 small" id="passHelp">Min 8 chars • 1 uppercase • 1 number</p>
+            </div>
+
+            <div class="field">
+              <label class="control-label" for="confirmPassword">Confirm password</label>
+              <input class="input" id="confirmPassword" name="confirmPassword" type="password" required>
+              <p class="muted2 small" id="confirmHelp"></p>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="signupBtn" type="submit">Create account</button>
+
+          <p class="muted small" id="msg"></p>
+
+          <p class="muted small">
+            Already have an account? <a class="link" href="login.html">Log in</a>
+          </p>
+        </form>
+      </div>
     </div>
   </main>
+
+  <!-- ===== FOOTER (exact grid version you prefer) ===== -->
+  <footer class="footer footer-wide">
+    <div class="footer-inner footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">Chrone Atelier</div>
+        <p class="muted small">
+          Curated luxury timepieces. Verified inventory. Secure checkout.
+        </p>
+        <div class="footer-socials">
+          <a class="muted small" href="#" aria-label="Instagram">Instagram</a>
+          <a class="muted small" href="#" aria-label="X">X</a>
+          <a class="muted small" href="#" aria-label="WhatsApp">WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-title">Shop</div>
+        <a href="shop.html">All Watches</a>
+        <a href="shop.html#latest">Latest Arrivals</a>
+        <a href="shop.html#brands">Brands</a>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-title">Company</div>
+        <a href="account.html">My Account</a>
+        <a href="login.html">Login</a>
+        <a href="signup.html">Create Account</a>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-title">Support</div>
+        <a href="contact.html">Contact</a>
+        <a href="#" class="muted">Shipping & Returns</a>
+        <a href="#" class="muted">Authentication</a>
+      </div>
+
+      <div class="footer-col footer-newsletter">
+        <div class="footer-title">Newsletter</div>
+        <p class="muted small">Weekly drops + insider pricing alerts.</p>
+        <form class="newsletter" onsubmit="return false;">
+          <input class="input" type="email" placeholder="Email address">
+          <button class="btn btn-primary" type="button">Join</button>
+        </form>
+        <p class="muted small">No spam. Unsubscribe anytime.</p>
+      </div>
+    </div>
+
+    <div class="footer-inner footer-bottom">
+      <span class="muted small">© <span id="year"></span> Chrone Atelier. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a class="muted small" href="#">Privacy</a>
+        <a class="muted small" href="#">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== CART DRAWER (same as other pages) ===== -->
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-panel">
+      <div class="cart-head">
+        <h3 class="cart-title">Your cart</h3>
+        <button class="cart-close" id="closeCart" type="button">✕</button>
+      </div>
+
+      <div class="cart-items" id="cartItems"></div>
+
+      <div class="cart-foot">
+        <div class="cart-row">
+          <span class="muted">Subtotal</span>
+          <span id="cartSubtotal">₦ 0</span>
+        </div>
+        <button class="btn btn-primary cart-checkout" type="button">Checkout</button>
+      </div>
+    </div>
+    <button class="cart-backdrop" id="cartBackdrop"></button>
+  </aside>
+
+  <!-- ===== SCRIPTS (moved to bottom for stability) ===== -->
+  <script type="module" src="scripts/app.js"></script>
+  <script type="module" src="scripts/cart.js"></script>
+  <script type="module" src="scripts/theme.js"></script>
+  <script type="module" src="scripts/whatsapp.js"></script>
+  <script type="module" src="scripts/signup.js"></script>
+
 </body>
 </html>
