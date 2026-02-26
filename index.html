@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/components.css">
   <link rel="stylesheet" href="styles/pages.css">
+  <link rel="stylesheet" href="styles/contact.css">
 
   <script type="module" src="scripts/cart.js"></script>
   <script type="module" src="scripts/home-products.js"></script>
@@ -34,6 +35,9 @@
           </button>
           <button class="burger" id="burger" aria-label="Open menu">☰</button>
         </div>
+        <button class="btn btn-ghost" id="themeToggle" type="button" aria-label="Toggle theme">
+          ☀
+        </button>
       </nav>
 
       <div class="drawer" id="drawer">
@@ -145,6 +149,22 @@
             <h2 class="section-title">Talk to a specialist</h2>
             <p class="muted">Tell us what you want (brand, budget, condition). We’ll respond with options.</p>
           </div>
+          
+          <div class="wa-cta" id="waCta">
+            <div class="wa-cta-left">
+              <div class="wa-cta-title">Prefer WhatsApp?</div>
+              <div class="muted small">
+                Chat with a specialist for availability, pricing, and sourcing.
+              </div>
+            </div>
+
+            <a class="wa-cta-btn" id="waLink" href="#" target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp">
+              <span class="wa-dot" aria-hidden="true"></span>
+              Chat on WhatsApp
+              <span class="wa-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
           <div class="cta-actions">
             <a class="btn btn-primary" href="contact.html">Contact</a>
             <a class="btn btn-ghost" href="shop.html">Browse more</a>
@@ -159,7 +179,7 @@
   <footer class="footer footer-wide">
     <div class="footer-inner footer-grid">
       <div class="footer-col">
-        <div class="footer-brand">HYBRID</div>
+        <div class="footer-brand">Chrone Atelier</div>
         <p class="muted small">
           Curated luxury timepieces. Verified inventory. Secure checkout.
         </p>
@@ -203,7 +223,7 @@
     </div>
 
     <div class="footer-inner footer-bottom">
-      <span class="muted small">© <span id="year"></span> HYBRID. All rights reserved.</span>
+      <span class="muted small">© <span id="year"></span> Chrone Atelier. All rights reserved.</span>
       <div class="footer-bottom-links">
         <a class="muted small" href="#">Privacy</a>
         <a class="muted small" href="#">Terms</a>
@@ -236,5 +256,7 @@
   </aside>
 <script type="module" src="scripts/latest-carousel.js"></script>
 <script type="module" src="scripts/app.js"></script>
+<script type="module" src="scripts/theme.js"></script>
+<script type="module" src="scripts/whatsapp.js"></script>
 </body>
 </html>

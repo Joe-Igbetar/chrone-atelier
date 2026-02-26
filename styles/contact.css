@@ -1,0 +1,201 @@
+/* styles/contact.css */
+
+.contact-hero{
+  width: 100%;
+  padding: 110px 0 70px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  background: radial-gradient(900px 420px at 70% 30%, rgba(255,255,255,.06), transparent 55%);
+}
+
+.contact-hero-inner{
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.contact-title{
+  font-size: 46px;
+  letter-spacing: -.02em;
+  margin: 10px 0 10px;
+}
+
+.contact-sub{
+  max-width: 62ch;
+  line-height: 1.65;
+}
+
+.contact-cards{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.contact-card{
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.03);
+  border-radius: calc(var(--radius) + 10px);
+  padding: 18px;
+  box-shadow: var(--shadow2);
+  text-decoration: none;
+  color: inherit;
+}
+
+.contact-card:hover{
+  border-color: rgba(255,255,255,.18);
+}
+
+.contact-card-title{
+  font-weight: 900;
+  letter-spacing: .02em;
+  margin-bottom: 8px;
+}
+
+.contact-card-cta{
+  margin-top: 14px;
+  font-weight: 750;
+}
+
+.contact-shell{
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 16px;
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 26px;
+  overflow: hidden;
+  background: rgba(255,255,255,.02);
+  box-shadow: var(--shadow2);
+}
+
+.contact-left{
+  padding: 22px;
+}
+
+.contact-form{
+  margin-top: 16px;
+}
+
+.form-row{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field{ margin-top: 12px; }
+
+.textarea{
+  width: 100%;
+  background: rgba(0,0,0,.25);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: var(--radius);
+  padding: 12px 12px;
+  color: var(--text);
+  resize: vertical;
+}
+
+.textarea:focus{
+  outline: none;
+  border-color: rgba(255,255,255,.25);
+}
+
+/* WhatsApp CTA block (above form) */
+.wa-cta{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 16px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: calc(var(--radius) + 10px);
+  background: rgba(255,255,255,.03);
+  box-shadow: var(--shadow2);
+  margin-bottom: 14px;
+}
+
+.wa-cta-title{
+  font-weight: 900;
+  letter-spacing: .01em;
+  margin-bottom: 6px;
+}
+
+.wa-cta-btn{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(0,0,0,.35);
+  text-decoration: none;
+  color: rgba(255,255,255,.92);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.wa-cta-btn:hover{
+  background: rgba(0,0,0,.55);
+  border-color: rgba(255,255,255,.25);
+}
+
+.wa-dot{
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(110,255,170,.95);
+  box-shadow: 0 0 0 6px rgba(110,255,170,.12);
+}
+
+.wa-arrow{
+  opacity: .85;
+}
+
+@media (max-width: 720px){
+  .wa-cta{
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .wa-cta-btn{
+    justify-content: center;
+  }
+}
+
+.form-actions{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.contact-right{
+  position: relative;
+}
+
+.contact-right img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.03);
+}
+
+.contact-right-overlay{
+  position: absolute;
+  inset: auto 18px 18px 18px;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(0,0,0,.45);
+  border: 1px solid rgba(255,255,255,.14);
+  backdrop-filter: blur(10px);
+}
+
+.contact-right-line{
+  margin-top: 6px;
+  font-weight: 850;
+}
+
+@media (max-width: 980px){
+  .contact-cards{ grid-template-columns: 1fr; }
+  .contact-shell{ grid-template-columns: 1fr; }
+  .contact-right{ display:none; }
+  .contact-title{ font-size: 36px; }
+  .form-row{ grid-template-columns: 1fr; }
+}

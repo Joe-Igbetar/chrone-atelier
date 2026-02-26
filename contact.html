@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact • Chrone Atelier</title>
+
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/pages.css">
+	<link rel="stylesheet" href="styles/contact.css">
+</head>
+
+<body>
+
+  <!-- HEADER (copied exactly from index.html) -->
+  <header class="header header-wide">
+    <div class="container nav-inner">
+      <nav class="nav">
+        <a class="brand" href="index.html"><span>Chrone Atelier</span></a>
+
+        <div class="navlinks">
+          <a href="index.html">Home</a>
+          <a href="shop.html">Shop</a>
+          <a href="contact.html" aria-current="page">Contact</a>
+          <a href="account.html">Account</a>
+        </div>
+
+        <div class="navicons">
+          <button class="btn btn-ghost" id="openCart" data-cart-open type="button">
+            Cart <span class="cart-badge" id="cartBadge">0</span>
+          </button>
+          <button class="burger" id="burger" type="button">☰</button>
+        </div>
+				<button class="btn btn-ghost" id="themeToggle" type="button" aria-label="Toggle theme">
+					☀
+				</button>
+      </nav>
+
+      <div class="drawer" id="drawer">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+        <a href="account.html">Account</a>
+      </div>
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero hero-wide">
+      <div class="hero-inner hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">support</p>
+          <h1 class="hero-title">Contact Chrone Atelier</h1>
+          <p class="hero-sub muted">
+            Questions about availability, authentication, or sourcing? Send us a message.
+          </p>
+        </div>
+
+        <div class="hero-media">
+          <img src="assets/img/hero-2.jpg" alt="Contact Chrone Atelier">
+          <div class="hero-media-overlay">
+            <div class="muted small">We respond fast</div>
+            <div class="hero-media-line">Luxury without guesswork</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+		<div class="wa-cta" id="waCta">
+			<div class="wa-cta-left">
+				<div class="wa-cta-title">Prefer WhatsApp?</div>
+				<div class="muted small">
+					Chat with a specialist for availability, pricing, and sourcing.
+				</div>
+			</div>
+
+			<a class="wa-cta-btn" id="waLink" href="#" target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp">
+				<span class="wa-dot" aria-hidden="true"></span>
+				Chat on WhatsApp
+				<span class="wa-arrow" aria-hidden="true">→</span>
+			</a>
+		</div>
+
+    <!-- CONTACT FORM -->
+    <section class="section">
+      <div class="container">
+        <div class="auth-card">
+          <form id="contactForm">
+            <div class="shop-controls" style="grid-template-columns: 1fr 1fr;">
+              <div>
+                <label class="control-label">Full name</label>
+                <input class="input" id="cName" type="text">
+              </div>
+              <div>
+                <label class="control-label">Email</label>
+                <input class="input" id="cEmail" type="email">
+              </div>
+            </div>
+
+            <div style="margin-top:12px;">
+              <label class="control-label">Subject</label>
+              <input class="input" id="cSubject" type="text">
+            </div>
+
+            <div style="margin-top:12px;">
+              <label class="control-label">Message</label>
+              <textarea class="input" id="cMessage" rows="6"></textarea>
+            </div>
+
+            <div style="display:flex; gap:12px; align-items:center; margin-top:14px;">
+              <button class="btn btn-primary" id="sendContact" type="submit">
+                Send message
+              </button>
+              <span class="muted small" id="contactMsg"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+    <!-- FOOTER (copied from index.html, brand updated) -->
+	<footer class="footer footer-wide">
+		<div class="footer-inner footer-grid">
+			<div class="footer-col">
+				<div class="footer-brand">Chrone Atelier</div>
+				<p class="muted small">
+					Curated luxury timepieces. Verified inventory. Secure checkout.
+				</p>
+				<div class="footer-socials">
+					<a class="muted small" href="#" aria-label="Instagram">Instagram</a>
+					<a class="muted small" href="#" aria-label="X">X</a>
+					<a class="muted small" href="#" aria-label="WhatsApp">WhatsApp</a>
+				</div>
+			</div>
+
+			<div class="footer-col">
+				<div class="footer-title">Shop</div>
+				<a href="shop.html">All Watches</a>
+				<a href="shop.html#latest">Latest Arrivals</a>
+				<a href="shop.html#brands">Brands</a>
+			</div>
+
+			<div class="footer-col">
+				<div class="footer-title">Company</div>
+				<a href="account.html">My Account</a>
+				<a href="login.html">Login</a>
+				<a href="signup.html">Create Account</a>
+			</div>
+
+			<div class="footer-col">
+				<div class="footer-title">Support</div>
+				<a href="contact.html">Contact</a>
+				<a href="#" class="muted">Shipping & Returns</a>
+				<a href="#" class="muted">Authentication</a>
+			</div>
+
+			<div class="footer-col footer-newsletter">
+				<div class="footer-title">Newsletter</div>
+				<p class="muted small">Weekly drops + insider pricing alerts.</p>
+				<form class="newsletter" onsubmit="return false;">
+					<input class="input" type="email" placeholder="Email address" aria-label="Email address">
+					<button class="btn btn-primary" type="button">Join</button>
+				</form>
+				<p class="muted small">No spam. Unsubscribe anytime.</p>
+			</div>
+		</div>
+
+		<div class="footer-inner footer-bottom">
+			<span class="muted small">© <span id="year"></span> Chrone Atelier. All rights reserved.</span>
+			<div class="footer-bottom-links">
+				<a class="muted small" href="#">Privacy</a>
+				<a class="muted small" href="#">Terms</a>
+			</div>
+		</div>
+	</footer>
+
+
+  <!-- CART DRAWER (same as index.html) -->
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-panel">
+      <div class="cart-head">
+        <h3 class="cart-title">Your cart</h3>
+        <button class="cart-close" id="closeCart" type="button">✕</button>
+      </div>
+
+      <div class="cart-items" id="cartItems"></div>
+
+      <div class="cart-foot">
+        <div class="cart-row">
+          <span class="muted">Subtotal</span>
+          <span id="cartSubtotal">₦ 0</span>
+        </div>
+        <button class="btn btn-primary cart-checkout" type="button">Checkout</button>
+      </div>
+    </div>
+    <button class="cart-backdrop" id="cartBackdrop"></button>
+  </aside>
+
+
+  <!-- Scripts -->
+  <script type="module" src="scripts/app.js"></script>
+  <script type="module" src="scripts/cart.js"></script>
+  <script type="module" src="scripts/contact.js"></script>
+	<script type="module" src="scripts/theme.js"></script>
+	<script type="module" src="scripts/whatsapp.js"></script>
+</body>
+</html>
