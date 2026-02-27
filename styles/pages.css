@@ -495,6 +495,21 @@
 
 .field{ margin-top: 12px; }
 
+
+/* Keep footer at the bottom on short pages (login/signup) */
+html, body { height: 100%; }
+
+body{
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main{ flex: 1; }
+
+/* your footer uses .footer */
+.footer{ margin-top: auto; }
+
 @media (max-width: 860px){
   .form-row{ grid-template-columns: 1fr; }
 }

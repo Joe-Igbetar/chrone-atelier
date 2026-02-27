@@ -122,13 +122,46 @@ async function requireUserOrRedirect() {
 
   const user = data?.user;
   if (!user) {
-    window.location.href = "login.html";
+    window.location.replace("login.html");
     return null;
   }
+
+  // Block admins from account.html
+  const { data: profile, error: profileErr } = await supabase
+    .from("profiles")
+    .select("role")
+    .eq("id", user.id)
+    .single();
+
+  if (profileErr) throw profileErr;
+
+  if ((profile?.role || "").trim().toLowerCase() === "admin") {
+    window.location.replace("admin/products.html");
+    return null;
+  }
+
   return user;
 }
 
 async function fetchProfile(userId) {
+  // retry because profile row may appear a moment after first login
+  const attempts = 6;
+  const delayMs = 350;
+
+  for (let i = 0; i < attempts; i++) {
+    const { data, error } = await supabase
+      .from("profiles")
+      .select("id, first_name, last_name, phone, street, city, state, zip")
+      .eq("id", userId)
+      .single();
+
+    if (!error && data) return data;
+
+    // If not found yet, wait and retry
+    await new Promise((r) => setTimeout(r, delayMs));
+  }
+
+  // final attempt: throw the last error if still failing
   const { data, error } = await supabase
     .from("profiles")
     .select("id, first_name, last_name, phone, street, city, state, zip")

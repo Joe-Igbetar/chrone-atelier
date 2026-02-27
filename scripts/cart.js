@@ -53,7 +53,13 @@ function closeDrawer() {
 }
 
 function productThumb(product) {
-  return product?.product_images?.[0]?.url || "assets/img/hero-watch.webp";
+  const imgs = Array.isArray(product?.product_images) ? product.product_images : [];
+  imgs.sort(
+    (a, b) =>
+      (b.is_primary === true) - (a.is_primary === true) ||
+      (a.sort_order ?? 0) - (b.sort_order ?? 0)
+  );
+  return imgs[0]?.image_url || "assets/img/hero-watch.webp";
 }
 
 function renderLine(item) {

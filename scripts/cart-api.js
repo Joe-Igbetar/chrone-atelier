@@ -41,7 +41,7 @@ export async function fetchCartItems(cartId){
       id, qty, unit_price_ngn,
       product:products (
         id, name, brand, stock,
-        product_images ( url, sort_order )
+        product_images ( image_url, is_primary, sort_order )
       )
     `)
     .eq("cart_id", cartId)

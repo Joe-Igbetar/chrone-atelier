@@ -357,6 +357,9 @@
   margin-bottom: 10px;
 }
 
+.auth-link { opacity: 0; transition: opacity .15s ease; visibility: hidden; }
+.auth-ready .auth-link { opacity: 1; visibility: visible; }
+
 /* REVIEWS SLIDER */
 .reviews-marquee{
   margin-top: 14px;

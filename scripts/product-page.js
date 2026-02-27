@@ -44,14 +44,14 @@ function renderThumbs(images, name){
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "thumb" + (idx === 0 ? " is-active" : "");
-    btn.dataset.src = img.url;
+    btn.dataset.src = img.image_url;
 
-    btn.innerHTML = `<img src="${img.url}" alt="Thumbnail">`;
+    btn.innerHTML = `<img src="${img.image_url}" alt="Thumbnail">`;
 
     btn.addEventListener("click", () => {
       thumbs.querySelectorAll(".thumb").forEach(t => t.classList.remove("is-active"));
       btn.classList.add("is-active");
-      setMain(img.url, name);
+      setMain(img.image_url, name);
     });
 
     thumbs.appendChild(btn);
@@ -63,7 +63,7 @@ async function fetchProduct(id){
     .from("products")
     .select(`
       id, name, brand, price_ngn, description, stock, is_active,
-      product_images ( url, sort_order )
+      product_images ( image_url, is_primary, sort_order )
     `)
     .eq("id", id)
     .single();
@@ -101,10 +101,13 @@ async function fetchProduct(id){
 
     const images = (p.product_images || [])
       .slice()
-      .sort((a,b)=> (a.sort_order||0)-(b.sort_order||0));
+      .sort((a, b) =>
+        (b.is_primary === true) - (a.is_primary === true) ||
+        (a.sort_order ?? 0) - (b.sort_order ?? 0)
+      );
 
     if (images.length){
-      setMain(images[0].url, p.name, false); // no animation on first load
+      setMain(images[0].image_url, p.name, false); // no animation on first load
       renderThumbs(images, p.name);
     } else {
       setMain("assets/img/hero-watch.webp", p.name);
@@ -132,7 +135,7 @@ async function fetchProduct(id){
       .from("products")
       .select(`
         id, name, brand, description, price_ngn, stock, is_active,
-        product_images ( url, sort_order )
+        product_images ( image_url, is_primary,sort_order )
       `)
       .eq("is_active", true)
       .eq("brand", brand)
@@ -153,7 +156,10 @@ async function fetchProduct(id){
 
     // sort images for each product (so card uses primary image first)
     data.forEach(p => {
-      p.product_images = (p.product_images || []).sort((a,b)=>(a.sort_order ?? 0)-(b.sort_order ?? 0));
+      p.product_images = (p.product_images || []).sort((a, b) =>
+        (b.is_primary === true) - (a.is_primary === true) ||
+        (a.sort_order ?? 0) - (b.sort_order ?? 0)
+      );
     });
 
     grid.innerHTML = data.map(renderProductCard).join("");
