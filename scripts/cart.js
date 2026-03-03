@@ -1,3 +1,5 @@
+import { supabase } from "./supabaseClient.js";
+
 // scripts/cart.js
 console.log("✅ cart.js running");
 window.addEventListener("error", (e) => console.error("Window error:", e.error || e.message));
@@ -19,9 +21,12 @@ import {
   guestSubtotal, guestCount
 } from "./guest-cart.js";
 
+const { data: s } = await supabase.auth.getSession();
+
 const drawer = document.getElementById("cartDrawer");
 const itemsEl = document.getElementById("cartItems");
 const subtotalEl = document.getElementById("cartSubtotal");
+const breakdownEl = document.getElementById("cartBreakdown");
 const badgeEl = document.getElementById("cartBadge");
 
 let activeCartId = null;
@@ -92,6 +97,55 @@ function renderLine(item) {
   `;
 }
 
+function ensureBreakdownBox() {
+  // If you already created a <div id="cartBreakdown"> in HTML, we use it.
+  let box = document.getElementById("cartBreakdown");
+
+  // Otherwise: auto-create it under the subtotal line (safe fallback).
+  if (!box) {
+    const host = subtotalEl?.parentElement || document.getElementById("cartDrawer") || document.body;
+    box = document.createElement("div");
+    box.id = "cartBreakdown";
+    box.style.cssText = "margin-top:10px; border-top:1px solid rgba(255,255,255,.08); padding-top:10px;";
+    host.appendChild(box);
+  }
+
+  return box;
+}
+
+function renderBreakdown({ subtotal = 0, shipping = 0, discount = 0 }) {
+  const box = ensureBreakdownBox();
+
+  const s = Number(subtotal || 0);
+  const sh = Number(shipping || 0);
+  const d = Number(discount || 0);
+  const total = s + sh - d;
+
+  box.innerHTML = `
+    <div style="display:grid; gap:6px;">
+      <div style="display:flex; justify-content:space-between; gap:10px;">
+        <span class="muted small">Subtotal</span>
+        <span class="muted small">${moneyNGN(s)}</span>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; gap:10px;">
+        <span class="muted small">Shipping</span>
+        <span class="muted small">${moneyNGN(sh)}</span>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; gap:10px;">
+        <span class="muted small">Discount</span>
+        <span class="muted small">${moneyNGN(d)}</span>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; gap:10px; margin-top:6px;">
+        <span style="font-weight:700;">Total</span>
+        <span style="font-weight:800;">${moneyNGN(total)}</span>
+      </div>
+    </div>
+  `;
+}
+
 function paintCart(items) {
   lastItemsCache = items || [];
 
@@ -109,6 +163,12 @@ function paintCart(items) {
     const count = lastItemsCache.reduce((s, it) => s + Number(it.qty || 0), 0);
     badgeEl.textContent = String(count);
   }
+
+  renderBreakdown({
+    subtotal: calcSubtotal(lastItemsCache),
+    shipping: 0,
+    discount: 0
+  });
 }
 
 function paintGuestCart(items){
@@ -138,6 +198,12 @@ function paintGuestCart(items){
   if (itemsEl) itemsEl.innerHTML = lines || `<p class="muted">Your cart is empty.</p>`;
   if (subtotalEl) subtotalEl.textContent = moneyNGN(guestSubtotal(items));
   if (badgeEl) badgeEl.textContent = String(guestCount(items));
+
+  renderBreakdown({
+    subtotal: guestSubtotal(items),
+    shipping: 0,
+    discount: 0
+  });
 }
 
 async function ensureCartReady(noRedirect = false) {
@@ -167,10 +233,6 @@ async function refreshCart(noRedirect = true) {
   paintCart(items);
 }
 
-/**
- * One click handler for the whole page.
- * IMPORTANT: we DO NOT open the cart on every click.
- */
 document.addEventListener("click", async (e) => {
   // OPEN cart (only from the button you marked)
   if (e.target.closest("[data-cart-open]")) {
@@ -195,6 +257,7 @@ document.addEventListener("click", async (e) => {
   }
 
   // CHECKOUT
+
   const checkoutBtn = e.target.closest(".cart-checkout");
   if (checkoutBtn) {
     const { data: { user } } = await (await import("./supabaseClient.js")).supabase.auth.getUser();
@@ -215,13 +278,25 @@ document.addEventListener("click", async (e) => {
       checkoutBtn.disabled = true;
       checkoutBtn.textContent = "Processing…";
 
-      const orderId = await checkoutActiveCart(cartId);
+      const delivery = await openDeliveryModalV2();
+      if (!delivery) return; // user cancelled
+
+      const subtotal = calcSubtotal(lastItemsCache); // lastItemsCache is already your current cart items
+      const shipping = delivery?.method === "delivery" ? Number(delivery?.shipping_fee_ngn || 0) : 0;
+      const discount = 0; // placeholder for later coupon system
+
+      renderBreakdown({ subtotal, shipping, discount });
+
+      // Optional: let the UI paint before redirect (feels smoother)
+      await new Promise(requestAnimationFrame);
+
+      const { paymentLink } = await checkoutActiveCart(cartId, delivery);
 
       activeCartId = null;
       await refreshCart(true);
       closeDrawer();
+      window.location.href = paymentLink;
 
-      window.location.href = `account.html?order=${orderId}`;
     } catch (err) {
       console.error(err);
       alert(err?.message || "Checkout failed.");
@@ -354,6 +429,242 @@ itemsEl?.addEventListener("change", async (e) => {
     await refreshCart(true);
   }
 });
+
+function openDeliveryModal() {
+  return new Promise((resolve) => {
+    const overlay = document.createElement("div");
+    overlay.style.cssText = `
+      position:fixed; inset:0; background:rgba(0,0,0,.6);
+      display:flex; align-items:center; justify-content:center; z-index:9999; padding:16px;
+    `;
+
+    overlay.innerHTML = `
+      <div style="max-width:520px; width:100%; background:#111; border:1px solid rgba(255,255,255,.12);
+                  border-radius:14px; padding:16px;">
+        <h3 style="margin:0 0 10px 0;">Delivery method</h3>
+
+        <label style="display:flex; gap:10px; align-items:center; margin:10px 0;">
+          <input type="radio" name="dm" value="pickup" checked />
+          <span>In-store pickup (₦0)</span>
+        </label>
+
+        <label style="display:flex; gap:10px; align-items:center; margin:10px 0;">
+          <input type="radio" name="dm" value="delivery" />
+          <span>Deliver to address</span>
+        </label>
+
+        <div id="addrBox" style="display:none; margin-top:10px;">
+          <p class="muted small" style="margin:0 0 6px 0;">Delivery address</p>
+          <textarea id="deliveryAddr" style="width:100%; min-height:90px; padding:10px; border-radius:10px;"></textarea>
+
+          <p class="muted small" style="margin:10px 0 6px 0;">Shipping fee (framework)</p>
+          <input id="shipFee" type="number" value="2000" style="width:100%; padding:10px; border-radius:10px;" />
+          <p class="muted small" style="margin:6px 0 0 0;">You can later calculate this automatically by city/state.</p>
+        </div>
+
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:14px;">
+          <button id="cancelDm" class="btn btn-ghost" type="button">Cancel</button>
+          <button id="continueDm" class="btn btn-primary" type="button">Continue to payment</button>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(overlay);
+
+    const addrBox = overlay.querySelector("#addrBox");
+    const radios = overlay.querySelectorAll("input[name='dm']");
+    radios.forEach(r => r.addEventListener("change", () => {
+      const method = overlay.querySelector("input[name='dm']:checked").value;
+      addrBox.style.display = method === "delivery" ? "block" : "none";
+    }));
+
+    overlay.querySelector("#cancelDm").onclick = () => {
+      overlay.remove();
+      resolve(null);
+    };
+
+    overlay.querySelector("#continueDm").onclick = () => {
+      const method = overlay.querySelector("input[name='dm']:checked").value;
+      const address = overlay.querySelector("#deliveryAddr")?.value || "";
+      const shipping_fee_ngn = Number(overlay.querySelector("#shipFee")?.value || 0);
+
+      overlay.remove();
+      resolve({
+        method,
+        address,
+        shipping_fee_ngn,
+      });
+    };
+  });
+}
+
+function calcShippingNGN({ city, state }) {
+  // ✅ Framework rules (edit these anytime)
+  const normalizedCity = (city || "").trim().toLowerCase();
+  const normalizedState = (state || "").trim().toLowerCase();
+
+  // Example: treat "lagos" as local zone
+  const isLocal = normalizedState === "lagos" || normalizedCity.includes("lagos");
+
+  if (isLocal) return 2000;
+  return 5000;
+}
+
+function openDeliveryModalV2() {
+  return new Promise((resolve) => {
+    const overlay = document.createElement("div");
+    overlay.style.cssText = `
+      position:fixed; inset:0; background:rgba(0,0,0,.6);
+      display:flex; align-items:center; justify-content:center; z-index:9999; padding:16px;
+    `;
+
+    overlay.innerHTML = `
+      <div style="max-width:560px; width:100%; background:#111; border:1px solid rgba(255,255,255,.12);
+                  border-radius:14px; padding:16px;">
+        <h3 style="margin:0 0 10px 0;">Delivery method</h3>
+
+        <label style="display:flex; gap:10px; align-items:center; margin:10px 0;">
+          <input type="radio" name="dm" value="pickup" checked />
+          <span>In-store pickup</span>
+        </label>
+
+        <label style="display:flex; gap:10px; align-items:center; margin:10px 0;">
+          <input type="radio" name="dm" value="delivery" />
+          <span>Deliver to address</span>
+        </label>
+
+        <div id="addrBox" style="display:none; margin-top:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="grid-column:1 / -1;">
+              <p class="muted small" style="margin:0 0 6px 0;">Street address</p>
+              <input id="street" type="text" style="width:100%; padding:10px; border-radius:10px;" placeholder="House no, street, area" />
+            </div>
+            <div>
+              <p class="muted small" style="margin:0 0 6px 0;">City</p>
+              <input id="city" type="text" style="width:100%; padding:10px; border-radius:10px;" placeholder="e.g., Ikeja" />
+            </div>
+            <div>
+              <p class="muted small" style="margin:0 0 6px 0;">State</p>
+              <input id="state" type="text" style="width:100%; padding:10px; border-radius:10px;" placeholder="e.g., Lagos" />
+            </div>
+          </div>
+
+          <div style="margin-top:10px; padding:10px; border-radius:10px; border:1px solid rgba(255,255,255,.1);">
+            <p class="muted small" style="margin:0;">Estimated shipping fee:</p>
+            <p style="margin:6px 0 0 0; font-weight:600;" id="shipFeeText">₦0</p>
+          </div>
+
+          <p class="muted small" style="margin:10px 0 0 0;">
+            Shipping is calculated automatically (framework). We can refine by zones later.
+          </p>
+        </div>
+
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:14px;">
+          <button id="cancelDm" class="btn btn-ghost" type="button">Cancel</button>
+          <button id="continueDm" class="btn btn-primary" type="button">Continue to payment</button>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(overlay);
+
+    const addrBox = overlay.querySelector("#addrBox");
+    const shipFeeText = overlay.querySelector("#shipFeeText");
+    const streetEl = overlay.querySelector("#street");
+    const cityEl = overlay.querySelector("#city");
+    const stateEl = overlay.querySelector("#state");
+
+    async function updateFee() {
+      const fee = await calcShippingFromZones({
+        city: cityEl.value,
+        state: stateEl.value,
+      });
+      shipFeeText.textContent = `₦${fee.toLocaleString()}`;
+    }
+
+    overlay.querySelectorAll("input[name='dm']").forEach((r) => {
+      r.addEventListener("change", async () => {
+        const method = overlay.querySelector("input[name='dm']:checked").value;
+        addrBox.style.display = method === "delivery" ? "block" : "none";
+        if (method === "delivery") await updateFee();
+      });
+    });
+
+    [cityEl, stateEl].forEach((el) => el.addEventListener("input", () => updateFee()));
+
+    overlay.querySelector("#cancelDm").onclick = () => {
+      overlay.remove();
+      resolve(null);
+    };
+
+    overlay.querySelector("#continueDm").onclick = async () => {
+      const method = overlay.querySelector("input[name='dm']:checked").value;
+
+      if (method === "pickup") {
+        overlay.remove();
+        resolve({ method: "pickup", address: null, shipping_fee_ngn: 0 });
+        return;
+      }
+
+      const street = (streetEl.value || "").trim();
+      const city = (cityEl.value || "").trim();
+      const state = (stateEl.value || "").trim();
+
+      if (!street || !city || !state) {
+        alert("Please enter street, city, and state for delivery.");
+        return;
+      }
+
+      const shipping_fee_ngn = await calcShippingFromZones({ city, state });
+      const address = `${street}, ${city}, ${state}`;
+
+      overlay.remove();
+      resolve({ method: "delivery", address, shipping_fee_ngn });
+    };
+  });
+}
+
+let SHIPPING_ZONES_CACHE = null;
+
+async function loadShippingZones() {
+  if (SHIPPING_ZONES_CACHE) return SHIPPING_ZONES_CACHE;
+
+  const { data, error } = await supabase
+    .from("shipping_zones")
+    .select("state, city, fee_ngn, is_active")
+    .eq("is_active", true);
+
+  if (error) throw error;
+
+  // Normalize
+  SHIPPING_ZONES_CACHE = (data || []).map(z => ({
+    state: (z.state || "").trim().toLowerCase(),
+    city: (z.city || "").trim().toLowerCase() || null,
+    fee_ngn: Number(z.fee_ngn || 0),
+  }));
+
+  return SHIPPING_ZONES_CACHE;
+}
+
+// Uses zones: exact city match wins, then state match, then "other"
+async function calcShippingFromZones({ city, state }) {
+  const zones = await loadShippingZones();
+
+  const c = (city || "").trim().toLowerCase();
+  const s = (state || "").trim().toLowerCase();
+
+  // 1) exact city+state
+  const exactCity = zones.find(z => z.city && z.city === c && z.state === s);
+  if (exactCity) return exactCity.fee_ngn;
+
+  // 2) state default
+  const stateDefault = zones.find(z => !z.city && z.state === s);
+  if (stateDefault) return stateDefault.fee_ngn;
+
+  // 3) fallback "other"
+  const fallback = zones.find(z => !z.city && z.state === "other");
+  return fallback ? fallback.fee_ngn : 0;
+}
 
 window.addEventListener("load", async () => {
   try {

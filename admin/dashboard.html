@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard • Chrone Atelier</title>
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caesar+Dressing&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/pages.css">
+
+  <script type="module" src="./dashboard.js"></script>
+</head>
+
+<body>
+  <header class="header header-wide">
+    <div class="container nav-inner">
+      <nav class="nav">
+        <a class="brand" href="./products.html">
+          <span>Chrone Atelier</span>
+        </a>
+
+        <div class="navlinks" style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
+          <span class="muted small" style="letter-spacing:.14em; text-transform:uppercase;">
+            Admin Panel
+          </span>
+          <a class="btn btn-ghost" href="./dashboard.html" aria-current="page">Dashboard</a>
+          <a class="btn btn-ghost" href="./products.html">Products</a>
+          <a class="btn btn-ghost" href="./orders.html">Orders</a>
+          <a class="btn btn-ghost" href="./shipping.html">Shipping Zones</a>
+        </div>
+
+        <div class="navicons">
+					<button class="btn btn-ghost" id="themeToggle" type="button" aria-label="Toggle theme">☀</button>
+					<button class="btn btn-ghost" id="logoutBtn" type="button">Logout</button>
+				</div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <p class="eyebrow">Admin</p>
+      <h1 class="shop-title">Intelligence Dashboard</h1>
+
+      <div id="metricsGrid" class="metrics-grid"></div>
+
+      <section class="dash-grid" style="margin-top:22px;">
+				<div class="dash-card">
+					<div class="dash-card-head">
+						<h3>Revenue Trend (30 days)</h3>
+						<p class="muted small" id="revTrendMeta"></p>
+					</div>
+					<div id="revTrendChart"></div>
+				</div>
+
+				<div class="dash-card">
+					<div class="dash-card-head">
+						<h3>Pending Aging</h3>
+						<p class="muted small">Non-deleted pending orders</p>
+					</div>
+					<div id="pendingAging"></div>
+				</div>
+
+				<div class="dash-card">
+					<div class="dash-card-head">
+						<h3>This Week vs Last Week</h3>
+						<p class="muted small">Fulfilled performance</p>
+					</div>
+					<div id="weekCompare"></div>
+				</div>
+
+				<div class="dash-card">
+					<div class="dash-card-head">
+						<h3>Stuck Pending (72h+)</h3>
+						<p class="muted small">Oldest pending orders first</p>
+					</div>
+					<div id="stuckPending"></div>
+				</div>
+
+			</section>
+
+      <p id="dashMsg" class="muted small" style="margin-top:20px;"></p>
+    </div>
+  </main>
+	<script type="module" src="../scripts/theme.js"></script>
+</body>
+</html>

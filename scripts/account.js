@@ -1,5 +1,22 @@
 import { supabase } from "./supabaseClient.js";
 
+const params = new URLSearchParams(window.location.search);
+const transaction_id = params.get("transaction_id");
+const tx_ref = params.get("tx_ref");
+
+if (transaction_id || tx_ref) {
+  const { data, error } = await supabase.functions.invoke("verify-payment", {
+    body: {
+      transaction_id: transaction_id ? Number(transaction_id) : undefined,
+      tx_ref: tx_ref || undefined,
+    },
+  });
+
+  console.log(data, error);
+}
+
+
+
 const $ = (s) => document.querySelector(s);
 
 const msgEl = $("#accountMsg");
@@ -26,7 +43,7 @@ function formatMoneyNGN(n) {
   return new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN" }).format(num);
 }
 
-function renderOrders(orders) {
+function renderOrders(orders, tab = "pending", shipmentsMap = new Map()) {
   if (!ordersListEl) return;
 
   if (!orders?.length) {
@@ -34,21 +51,90 @@ function renderOrders(orders) {
     return;
   }
 
-  ordersListEl.innerHTML = orders.map((o) => {
+  const showSelect = tab === "all";
+
+  const topBar = showSelect ? `
+    <div style="display:flex; gap:10px; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <label class="muted small" style="display:flex; gap:8px; align-items:center;">
+        <input type="checkbox" id="selectAllOrders" />
+        Select all
+      </label>
+      <button class="btn btn-ghost" id="softDeleteBtn" type="button">Delete selected</button>
+    </div>
+  ` : "";
+
+  ordersListEl.innerHTML = topBar + orders.map((o) => {
     const when = new Date(o.created_at).toLocaleString();
-    const status = (o.status || "").toLowerCase();
+    const baseStatus = (o.status || "").toLowerCase();
+    const fStatus = (o.fulfillment_status || "processing").toLowerCase();
+
+    // Customer-facing status label
+    let prettyStatus = baseStatus;
+    if (baseStatus === "fulfilled") {
+      if (fStatus === "delivered") prettyStatus = "delivered";
+      else if (fStatus === "shipped") prettyStatus = "shipped";
+      else prettyStatus = "processing";
+    }
+
+    // Fulfillment details line (only useful once fulfilled)
+    let fulfillMeta = "";
+    if (baseStatus === "fulfilled") {
+      const shipped = o.shipped_at ? new Date(o.shipped_at).toLocaleString() : null;
+      const delivered = o.delivered_at ? new Date(o.delivered_at).toLocaleString() : null;
+
+      const method = (o.delivery_method || "pickup").toLowerCase();
+      const methodText =
+        method === "delivery"
+          ? `Delivery: ${o.delivery_address || "—"}`
+          : "Pickup: In-store";
+
+      const timeText =
+        prettyStatus === "delivered"
+          ? `Delivered: ${delivered || "—"}`
+          : prettyStatus === "shipped"
+          ? `Shipped: ${shipped || "—"}`
+          : "Preparing order";
+
+      fulfillMeta = `
+        <p class="muted small" style="margin:6px 0 0 0;">
+          ${timeText} • ${methodText}
+        </p>
+      `;
+    }
+
+    const shipment = shipmentsMap.get(o.id);
+    let trackingHtml = `<p class="muted small" style="margin:4px 0 0 0;">No tracking yet</p>`;
+
+    if (shipment) {
+      if (shipment.tracking_url) {
+        trackingHtml = `
+          <p class="muted small" style="margin:4px 0 0 0;">
+            <a href="${shipment.tracking_url}" target="_blank">Track package</a>
+          </p>
+        `;
+      } else if (shipment.tracking_number) {
+        trackingHtml = `
+          <p class="muted small" style="margin:4px 0 0 0;">
+            Tracking: ${shipment.tracking_number}
+          </p>
+        `;
+      }
+    }
 
     return `
       <div class="order-card" style="border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:12px;">
         <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
-          <div>
-            <p class="muted small" style="margin:0;">Order</p>
-            <p style="margin:2px 0 0 0;">${o.id}</p>
+          <div style="display:flex; gap:10px; align-items:flex-start;">
+            ${showSelect ? `<input type="checkbox" class="orderChk" data-order-id="${o.id}" />` : ""}
+            <div>
+              <p class="muted small" style="margin:0;">Order</p>
+              <p style="margin:2px 0 0 0;">${o.id}</p>
+            </div>
           </div>
 
           <div>
             <p class="muted small" style="margin:0;">Status</p>
-            <p style="margin:2px 0 0 0;">${status}</p>
+            <p style="margin:2px 0 0 0;">${prettyStatus}</p>
           </div>
 
           <div>
@@ -63,25 +149,99 @@ function renderOrders(orders) {
             TX Ref: ${o.flw_tx_ref || "—"} | TX ID: ${o.flw_transaction_id || "—"}
           </p>
         </div>
+        ${fulfillMeta}
+        ${trackingHtml}
       </div>
     `;
   }).join("");
+
+  if (showSelect) wireSoftDeleteUI();
 }
 
-async function loadOrders(userId, status = "pending") {
+async function wireSoftDeleteUI() {
+  const selectAll = document.querySelector("#selectAllOrders");
+  const btn = document.querySelector("#softDeleteBtn");
+
+  if (selectAll) {
+    selectAll.addEventListener("change", () => {
+      document.querySelectorAll(".orderChk").forEach(chk => {
+        chk.checked = selectAll.checked;
+      });
+    });
+  }
+
+  if (btn) {
+    btn.addEventListener("click", async () => {
+      const ids = Array.from(document.querySelectorAll(".orderChk"))
+        .filter(chk => chk.checked)
+        .map(chk => chk.dataset.orderId);
+
+      if (!ids.length) {
+        setOrdersMsg("Select at least one order to delete.", true);
+        return;
+      }
+
+      const ok = confirm(`Move ${ids.length} order(s) to Deleted?`);
+      if (!ok) return;
+
+      const { error } = await supabase
+        .from("orders")
+        .update({ deleted_at: new Date().toISOString() })
+        .in("id", ids)
+        .eq("user_id", window.__USER_ID__);
+
+      if (error) {
+        setOrdersMsg(error.message || "Could not delete orders.", true);
+        return;
+      }
+
+      setOrdersMsg("Deleted successfully.");
+      loadOrders(window.__USER_ID__, "all");
+    });
+  }
+}
+
+async function loadOrders(userId, tab = "pending") {
   try {
     setOrdersMsg("Loading orders…");
 
-    const { data, error } = await supabase
+    let q = supabase
       .from("orders")
-      .select("id, status, total_ngn, created_at, flw_tx_ref, flw_transaction_id")
+      .select("id, status, fulfillment_status, shipped_at, delivered_at, delivery_method, delivery_address, total_ngn, created_at, flw_tx_ref, flw_transaction_id, deleted_at")
       .eq("user_id", userId)
-      .eq("status", status)
       .order("created_at", { ascending: false });
 
+    if (tab === "deleted") {
+      q = q.not("deleted_at", "is", null);
+    } else {
+      q = q.is("deleted_at", null);
+
+      if (tab === "pending") q = q.eq("status", "pending");
+      if (tab === "fulfilled") q = q.eq("status", "fulfilled");
+      // tab === "all": no extra filter
+    }
+
+    // ✅ Fetch orders first
+    const { data: orders, error } = await q;
     if (error) throw error;
 
-    renderOrders(data);
+    // ✅ Then fetch shipments for those orders
+    let shipmentsMap = new Map();
+
+    if (orders?.length) {
+      const orderIds = orders.map(o => o.id);
+
+      const { data: shipments, error: shipErr } = await supabase
+        .from("shipments")
+        .select("order_id, carrier, tracking_number, tracking_url")
+        .in("order_id", orderIds);
+
+      if (shipErr) throw shipErr;
+
+      shipmentsMap = new Map((shipments || []).map(s => [s.order_id, s]));
+    }
+
+    renderOrders(orders, tab, shipmentsMap);
     setOrdersMsg("");
   } catch (err) {
     console.error(err);
@@ -182,7 +342,9 @@ async function init() {
     if (!user) return;
 
     window.__USER_ID__ = user.id;
-    loadOrders(user.id, "pending");
+    tabButtons.forEach(b => b.classList.remove("active"));
+    document.querySelector('[data-tab="all"]')?.classList.add("active");
+    loadOrders(user.id, "all");
 
     const profile = await fetchProfile(user.id);
 

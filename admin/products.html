@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Products • Chrone Atelier</title>
 
-  <!-- Same CSS stack style as your main pages -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caesar+Dressing&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="../styles/base.css">
   <link rel="stylesheet" href="../styles/components.css">
   <link rel="stylesheet" href="../styles/pages.css">
@@ -25,10 +28,14 @@
         </a>
 
         <!-- Admin indicator text -->
-        <div class="navlinks">
+        <div class="navlinks" style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
           <span class="muted small" style="letter-spacing:.14em; text-transform:uppercase;">
             Admin Panel
           </span>
+          <a class="btn btn-ghost" href="./dashboard.html">Dashboard</a>
+          <a class="btn btn-ghost" href="./products.html" aria-current="page">Products</a>
+          <a class="btn btn-ghost" href="./orders.html">Orders</a>
+          <a class="btn btn-ghost" href="./shipping.html">Shipping Zones</a>
         </div>
 
         <!-- Theme + Logout only -->
@@ -85,7 +92,6 @@
           <button class="btn btn-primary" id="addBtn" type="button">Add Product</button>
           <button class="btn btn-primary" id="updateBtn" type="button" style="display:none;">Update Product</button>
           <button class="btn btn-ghost" id="cancelEditBtn" type="button" style="display:none;">Cancel</button>
-
           <p class="muted small" id="msg" style="margin:0;"></p>
         </div>
       </div>

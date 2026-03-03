@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Shipping Zones • Chrone Atelier</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caesar+Dressing&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/pages.css">
+  <link rel="stylesheet" href="../styles/contact.css">
+
+  <script type="module" src="./shipping.js"></script>
+</head>
+
+<body>
+  <header class="header header-wide">
+    <div class="container nav-inner">
+      <nav class="nav">
+        <a class="brand" href="./products.html" aria-label="Admin Home">
+          <span>Chrone Atelier</span>
+        </a>
+
+        <div class="navlinks" style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
+          <span class="muted small" style="letter-spacing:.14em; text-transform:uppercase;">
+            Admin Panel
+          </span>
+					<a class="btn btn-ghost" href="./dashboard.html">Dashboard</a>
+          <a class="btn btn-ghost" href="./products.html">Products</a>
+          <a class="btn btn-ghost" href="./orders.html">Orders</a>
+          <a class="btn btn-ghost" href="./shipping.html" aria-current="page">Shipping Zones</a>
+        </div>
+
+        <div class="navicons">
+          <button class="btn btn-ghost" id="themeToggle" type="button" aria-label="Toggle theme">☀</button>
+          <button class="btn btn-ghost" id="logoutBtn" type="button" aria-label="Logout admin">Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <p class="eyebrow">Admin</p>
+      <h1 class="shop-title">Shipping Zones</h1>
+
+      <div class="auth-card" style="margin-top:20px;">
+        <h3 class="panel-title">Add / Edit Zone</h3>
+
+        <div class="form-grid">
+          <input class="input" id="stateInput" placeholder="State (e.g., Lagos)">
+          <input class="input" id="cityInput" placeholder="City (optional — leave blank for state default)">
+
+          <input class="input" id="feeInput" type="number" placeholder="Fee (NGN)">
+          <label class="check" style="align-self:center;">
+            <input type="checkbox" id="activeInput" checked>
+            <span>Active</span>
+          </label>
+        </div>
+
+        <div style="margin-top:15px; display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+          <button class="btn btn-primary" id="saveZoneBtn" type="button">Save Zone</button>
+          <button class="btn btn-ghost" id="cancelEditBtn" type="button" style="display:none;">Cancel</button>
+          <p class="muted small" id="msg" style="margin:0;"></p>
+        </div>
+      </div>
+
+      <div style="margin-top:26px;">
+        <div style="display:flex; gap:12px; justify-content:space-between; flex-wrap:wrap; align-items:flex-end;">
+          <div>
+            <h3 class="panel-title">Existing Zones</h3>
+            <p class="muted small" id="listMsg" style="margin-top:6px;"></p>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+						<input class="input" id="searchInput" placeholder="Search state/city…" style="min-width:220px;">
+						<select class="input" id="filterActive">
+							<option value="all">All</option>
+							<option value="active">Active only</option>
+							<option value="inactive">Inactive only</option>
+						</select>
+
+						<button class="btn btn-ghost" id="expandAllBtn" type="button">Expand all</button>
+						<button class="btn btn-ghost" id="collapseAllBtn" type="button">Collapse all</button>
+						<button class="btn btn-ghost" id="refreshBtn" type="button">Refresh</button>
+					</div>
+        </div>
+
+        <div id="zonesList" style="margin-top:10px; display:grid; gap:12px;"></div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="../scripts/theme.js"></script>
+</body>
+</html>

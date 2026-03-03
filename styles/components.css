@@ -148,7 +148,6 @@
   border-radius: var(--radius);
 }
 
-/* Dropdown options (Chrome/Edge support this) */
 .select option{
   background: #0f1115;
   color: #ffffff;
@@ -159,7 +158,6 @@
   border-color: rgba(255,255,255,.35);
 }
 
-/* PRODUCT GRID + CARD */
 .product-grid{
   display:grid;
   grid-template-columns: repeat(3, minmax(0,1fr));
@@ -429,12 +427,215 @@
   color: rgba(255,255,255,.95);
 }
 
-/* Wide screens: slightly larger */
+/* =========================
+   Shipping Zones grouped UI
+========================= */
+
+.zone-group {
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.zone-group__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  background: rgba(255,255,255,.03);
+}
+
+.zone-group__title {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.zone-group__state {
+  font-weight: 700;
+  margin: 0;
+}
+
+.zone-group__meta {
+  margin: 0;
+  opacity: .75;
+}
+
+.zone-group__actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.zone-group__body {
+  padding: 12px 14px 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.zone-row {
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.zone-row--default {
+  border-color: rgba(255,255,255,.18);
+  background: rgba(255,255,255,.02);
+}
+
+.zone-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.12);
+  font-size: 12px;
+  opacity: .9;
+}
+
+.zone-chip.is-default {
+  border-color: rgba(255,255,255,.22);
+  font-weight: 600;
+}
+
+.zone-collapse {
+  cursor: pointer;
+  user-select: none;
+}
+
+.zone-group[data-collapsed="1"] .zone-group__body {
+  display: none;
+}
+
+.zone-row .input {
+  width: 100%;
+}
+
+/* Admin Dashboard */
+.metrics-grid {
+  margin-top: 28px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.metric-card {
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 16px;
+  padding: 18px;
+  background: rgba(255,255,255,.02);
+}
+
+.metric-title {
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  opacity: .6;
+  margin-bottom: 8px;
+}
+
+.metric-value {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* =========================
+   Admin Select Styling
+========================= */
+
+select,
+.input select,
+.fulfillSelect {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  background-color: #1a1a1a;
+  color: #fff;
+
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px;
+
+  padding: 10px 14px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+select:focus {
+  outline: none;
+  border-color: rgba(255,255,255,0.4);
+}
+
+/* Dropdown option styling */
+select option {
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+/* Hover inside dropdown */
+select option:hover {
+  background-color: #2a2a2a;
+}
+
+/* Optional subtle arrow */
+select {
+  background-image: linear-gradient(45deg, transparent 50%, white 50%),
+                    linear-gradient(135deg, white 50%, transparent 50%);
+  background-position: calc(100% - 20px) calc(50% - 3px),
+                       calc(100% - 14px) calc(50% - 3px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+
+/* =========================
+   Order action buttons (stable)
+========================= */
+.order-actions{
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+.order-actions .btn{
+  min-width: 0;
+  flex: 0 1 auto;
+  white-space: nowrap; 
+}
+
+@media (max-width: 1200px){
+  .order-actions{
+    flex-wrap: wrap;
+  }
+
+  .order-actions .btn{
+    flex: 1 1 180px;
+  }
+
+  .order-actions .saveBtn{
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 600px){
+  .order-actions{
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .order-actions .btn{
+    width: 100%;
+  }
+}
+
 @media (min-width: 1101px){
   .navlinks a{ font-size: 15px; }
 }
 
-/* RESPONSIVE NAV */
 @media (max-width: 860px){
   .navlinks{ display:none; }
   .burger{ display:block; }
@@ -445,6 +646,7 @@
 @media (max-width: 980px){
   .product-grid{ grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
+
 @media (max-width: 560px){
   .product-grid{ grid-template-columns: 1fr; }
 }

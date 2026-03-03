@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Orders • Chrone Atelier</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caesar+Dressing&display=swap" rel="stylesheet">
+
+  <!-- Same CSS stack as products.html -->
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/pages.css">
+  <link rel="stylesheet" href="../styles/contact.css">
+
+  <!-- Orders logic -->
+  <script type="module" src="./orders.js"></script>
+</head>
+
+<body>
+  <header class="header header-wide">
+    <div class="container nav-inner">
+      <nav class="nav">
+        <a class="brand" href="./products.html" aria-label="Admin Home">
+          <span>Chrone Atelier</span>
+        </a>
+
+        <div class="navlinks" style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
+          <span class="muted small" style="letter-spacing:.14em; text-transform:uppercase;">
+            Admin Panel
+          </span>
+          <a class="btn btn-ghost" href="./dashboard.html">Dashboard</a>
+          <a class="btn btn-ghost" href="./products.html">Products</a>
+          <a class="btn btn-ghost" href="./orders.html" aria-current="page">Orders</a>
+          <a class="btn btn-ghost" href="./shipping.html">Shipping Zones</a>
+        </div>
+
+        <div class="navicons">
+          <button class="btn btn-ghost" id="themeToggle" type="button" aria-label="Toggle theme">☀</button>
+          <button class="btn btn-ghost" id="logoutBtn" type="button" aria-label="Logout admin">Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <p class="eyebrow">Admin</p>
+      <h1 class="shop-title">Orders • Logistics</h1>
+
+      <div class="auth-card" style="margin-top:18px;">
+        <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <input class="input" id="searchInput" placeholder="Search order id / tx ref / tracking…" style="max-width:320px;">
+            <select class="input" id="filterStatus" style="max-width:220px;">
+              <option value="all">All (paid)</option>
+              <option value="processing">Processing</option>
+              <option value="shipped">Shipped</option>
+              <option value="delivered">Delivered</option>
+            </select>
+          </div>
+
+          <button class="btn btn-ghost" id="refreshBtn" type="button">Refresh</button>
+        </div>
+
+        <p class="muted small" id="adminMsg" style="margin:12px 0 0 0;"></p>
+      </div>
+
+      <div style="margin-top:16px;">
+        <div id="ordersAdminList" style="display:grid; gap:12px;"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- same theme script used elsewhere -->
+  <script type="module" src="../scripts/theme.js"></script>
+</body>
+</html>
