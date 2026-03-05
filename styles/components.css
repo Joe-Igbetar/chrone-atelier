@@ -2,10 +2,11 @@
 .header{
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 2000;
   backdrop-filter: blur(14px);
   background: rgba(6,6,7,.72);
   border-bottom: 1px solid rgba(255,255,255,.08);
+  width: 100%;
 }
 .nav{
   display:flex;
@@ -60,6 +61,19 @@
   color: var(--muted);
 }
 .drawer a:hover{ color: var(--text); }
+
+@media (max-width: 768px){
+
+  .header{
+    position: sticky;
+    top: 0;
+  }
+
+  .nav{
+    padding: 12px 0;
+  }
+
+}
 
 /* BUTTONS */
 .btn{
@@ -353,6 +367,21 @@
   justify-content: space-between;
   align-items:center;
   margin-bottom: 10px;
+}
+
+.cart-indicator{
+  position: relative;
+}
+
+.cart-indicator::after{
+  content:'';
+  position:absolute;
+  top:-3px;
+  right:-3px;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#d4af37;
 }
 
 .auth-link { opacity: 0; transition: opacity .15s ease; visibility: hidden; }

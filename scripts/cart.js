@@ -18,10 +18,8 @@ import {
 import { checkoutActiveCart } from "./checkout-api.js";
 import {
   getGuestCart, addGuestItem, setGuestQty, removeGuestItem,
-  guestSubtotal, guestCount
+  guestSubtotal, guestCount, clearGuestCart
 } from "./guest-cart.js";
-
-const { data: s } = await supabase.auth.getSession();
 
 const drawer = document.getElementById("cartDrawer");
 const itemsEl = document.getElementById("cartItems");
@@ -232,6 +230,64 @@ async function refreshCart(noRedirect = true) {
   const items = await fetchCartItems(cartId);
   paintCart(items);
 }
+
+/* =========================
+   Guest cart → User cart migration (auth-state driven)
+========================= */
+
+let MIGRATING_GUEST_CART = false;
+
+async function migrateGuestCartToUserCart(session) {
+  if (MIGRATING_GUEST_CART) return;
+
+  const guestItems = getGuestCart();
+  if (!Array.isArray(guestItems) || guestItems.length === 0) return;
+
+  const user = session?.user;
+  if (!user) return;
+
+  MIGRATING_GUEST_CART = true;
+
+  try {
+    // Ensure user cart exists
+    const cartId = await ensureCartReady(false);
+    if (!cartId) return;
+
+    // Push guest items into Supabase cart
+    for (const item of guestItems) {
+      const product_id = item.product_id;
+      const price = Number(item.price_ngn || 0);
+      const qty = Math.max(1, Number(item.qty || 1));
+      if (!product_id) continue;
+
+      await addToCart(cartId, product_id, price, qty);
+    }
+
+    // Clear guest cart once migrated
+    clearGuestCart();
+
+    // Refresh UI from Supabase
+    activeCartId = null;
+    await refreshCart(true);
+  } catch (e) {
+    console.error("Guest cart migration failed:", e);
+  } finally {
+    MIGRATING_GUEST_CART = false;
+  }
+}
+
+// Fires even if login happens in another tab (Supabase session sync)
+supabase.auth.onAuthStateChange(async (event, session) => {
+  if (event === "SIGNED_IN" && session?.user) {
+    await migrateGuestCartToUserCart(session);
+  }
+
+  if (event === "SIGNED_OUT") {
+    // Switch UI back to guest view
+    paintGuestCart(getGuestCart());
+    setBadge(guestCount(getGuestCart()));
+  }
+});
 
 document.addEventListener("click", async (e) => {
   // OPEN cart (only from the button you marked)
@@ -668,12 +724,19 @@ async function calcShippingFromZones({ city, state }) {
 
 window.addEventListener("load", async () => {
   try {
-    const { data: { user } } = await (await import("./supabaseClient.js")).supabase.auth.getUser();
+
+    const { data: { user } } = await supabase.auth.getUser();
+
     if (!user) {
-      paintGuestCart(getGuestCart());
+      const items = getGuestCart();
+      paintGuestCart(items);
+      setBadge(guestCount(items));
     } else {
+      const { data: { session } } = await supabase.auth.getSession();
+      await migrateGuestCartToUserCart(session);
       await refreshCart(true);
     }
+
   } catch (err) {
     console.error("Cart preload failed:", err);
   }
