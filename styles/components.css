@@ -62,19 +62,6 @@
 }
 .drawer a:hover{ color: var(--text); }
 
-@media (max-width: 768px){
-
-  .header{
-    position: sticky;
-    top: 0;
-  }
-
-  .nav{
-    padding: 12px 0;
-  }
-
-}
-
 /* BUTTONS */
 .btn{
   border-radius: 999px;
@@ -678,4 +665,24 @@ select {
 
 @media (max-width: 560px){
   .product-grid{ grid-template-columns: 1fr; }
+}
+
+/* =========================
+   Mobile: force header to stay visible
+   ========================= */
+@media (max-width: 860px){
+  .header{
+    position: fixed;     
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 5000;       /* above drawers/panels */
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+  }
+
+  body{
+    padding-top: 64px;  
+  }
 }
