@@ -94,7 +94,7 @@
     </section>
   </main>
 
-  <!-- Footer (replicated from index.html) -->
+  <!-- Footer  -->
   <footer class="footer footer-wide">
     <div class="footer-inner footer-grid">
       <div class="footer-col">
@@ -149,6 +149,27 @@
       </div>
     </div>
   </footer>
+
+  <!-- ===== CART DRAWER (same as other pages) ===== -->
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-panel">
+      <div class="cart-head">
+        <h3 class="cart-title">Your cart</h3>
+        <button class="cart-close" id="closeCart" type="button">✕</button>
+      </div>
+
+      <div class="cart-items" id="cartItems"></div>
+
+      <div class="cart-foot">
+        <div class="cart-row">
+          <span class="muted">Subtotal</span>
+          <span id="cartSubtotal">₦ 0</span>
+        </div>
+        <button class="btn btn-primary cart-checkout" type="button">Checkout</button>
+      </div>
+    </div>
+    <button class="cart-backdrop" id="cartBackdrop"></button>
+  </aside>
 
   <!-- Optional: keep the same global scripts you use site-wide -->
   <script type="module" src="scripts/app.js"></script>
